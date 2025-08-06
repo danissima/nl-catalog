@@ -1,7 +1,11 @@
-<script setup></script>
+<script setup>
+import TheHeader from './components/TheHeader.vue';
+
+</script>
 
 <template>
-  <router-view />
+  <TheHeader />
+  <RouterView />
 </template>
 
 <style scoped></style>

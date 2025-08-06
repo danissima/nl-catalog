@@ -3,6 +3,11 @@ body {
   font-weight: 400;
 }
 
+button {
+  font-family: 'Futura PT', var(--font-fallback);
+  font-weight: 600;
+}
+
 h1 {
   font-family: 'Futura PT Demi', var(--font-fallback);
   font-weight: 600;

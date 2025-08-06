@@ -1,6 +1,12 @@
 :root {
   --font-fallback: 'Helvetica Neue,Helvetica,Arial,sans-serif';
+  --color-primary: #FFA800;
+  --color-primary-darker: #FF6F00;
+  --color-white: #fff;
+  --color-black: #000;
   --color-dark: #272727;
+  --color-light: #F7F7F7;
   --color-gray: #979797;
   --color-gray-light: #DADADA;
+  --transition: .2s ease-in-out;
 }
