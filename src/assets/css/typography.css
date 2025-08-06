@@ -1,0 +1,11 @@
+body {
+  font-family: 'Futura PT', var(--font-fallback);
+  font-weight: 400;
+}
+
+h1 {
+  font-family: 'Futura PT Demi', var(--font-fallback);
+  font-weight: 600;
+  font-size: 44px;
+  line-height: 1;
+}
