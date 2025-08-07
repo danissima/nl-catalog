@@ -2,3 +2,11 @@ body {
   color: var(--color-dark);
   background-color: var(--color-light);
 }
+
+main {
+  padding-block: 35px 176px;
+}
+
+h1 {
+  margin-bottom: 20px;
+}
