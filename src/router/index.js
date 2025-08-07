@@ -10,9 +10,13 @@ const router = createRouter({
       component: Home
     },
     {
-      path: '/category/:slug',
+      path: '/category/:categorySlug',
       component: CategorySingle
-    }
+    },
+    {
+      path: '/category/:categorySlug/:subcategorySlug',
+      component: CategorySingle
+    },
   ],
 })
 

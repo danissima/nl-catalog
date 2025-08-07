@@ -2,9 +2,11 @@
 import { computed } from 'vue';
 
 const props = defineProps({
-  isFullWidth: Boolean,
-  required: false,
-  default: false
+  isFullWidth: {
+    type: Boolean,
+    required: false,
+    default: false
+  },
 })
 
 const classes = computed(() => {

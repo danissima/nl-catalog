@@ -1,23 +1,26 @@
 <script setup>
-import router from '@/router';
-import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
 
 defineProps({
-  items: Array
+  items: {
+    type: Array,
+    required: true,
+  },
+  categorySlug: {
+    type: String,
+    requried: true,
+  }
 })
-
-const slug = computed(() => router.currentRoute.value.params.slug)
 </script>
 
 <template>
   <div class="subcategories-sidebar">
-    <RouterLink :to="`/category/${slug}`" class="subcategories-sidebar__link"
+    <RouterLink :to="`/category/${categorySlug}`" class="subcategories-sidebar__link"
       active-class="subcategories-sidebar__link_active">
       Все продукты
     </RouterLink>
-    <RouterLink :to="`/`" v-for="link in items" :key="link.id" class="subcategories-sidebar__link"
-      active-class="subcategories-sidebar__link_active">
+    <RouterLink :to="`/category/${categorySlug}/${link.slug}`" v-for="link in items" :key="link.id"
+      class="subcategories-sidebar__link" active-class="subcategories-sidebar__link_active">
       {{ link.name }}
     </RouterLink>
   </div>
