@@ -30,13 +30,13 @@ import IconPlacemark from './Icons/IconPlacemark.vue';
 
 .header__city {
   align-items: center;
-  display: flex;
   gap: 8px;
+  padding: 24px 20px;
+  margin-inline: -20px;
+  transition: color var(--transition);
   font-size: 15px;
   line-height: 24px;
   font-weight: 600;
-  padding: 24px;
-  transition: color var(--transition);
 }
 
 .header__city:hover,

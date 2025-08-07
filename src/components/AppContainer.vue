@@ -7,7 +7,7 @@
 <style>
 .container {
   width: 100%;
-  max-width: 1150px;
+  max-width: 1190px;
   margin-inline: auto;
   padding-inline: 20px;
 }

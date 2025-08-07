@@ -5,11 +5,11 @@ import CategoryCard from '@/components/CategoryCard.vue';
 import axios from 'axios';
 import { ref } from 'vue';
 
-const categrories = ref(null)
+const categories = ref(null)
 
-fetchCategrories()
+fetchCategories()
 
-function fetchCategrories() {
+function fetchCategories() {
   axios
     .get(api.menutags, {
       params: {
@@ -17,7 +17,7 @@ function fetchCategrories() {
       }
     })
     .then(response => {
-      categrories.value = response?.data?.tags
+      categories.value = response?.data?.tags
     })
 }
 
@@ -27,8 +27,8 @@ function fetchCategrories() {
   <main class="home-page">
     <AppContainer>
       <h1>Категории товаров</h1>
-      <div v-if="categrories?.length" class="home-page__categories">
-        <CategoryCard v-for="category in categrories" :key="category.id" :data="category" />
+      <div v-if="categories?.length" class="home-page__categories">
+        <CategoryCard v-for="category in categories" :key="category.id" :data="category" />
       </div>
     </AppContainer>
   </main>
