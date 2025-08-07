@@ -6,10 +6,15 @@
 
 button {
   display: flex;
+  justify-content: center;
+  align-items: center;
   background-color: transparent;
   border: none;
-  cursor: pointer;
   color: inherit;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 a {
