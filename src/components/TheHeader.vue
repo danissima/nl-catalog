@@ -4,7 +4,16 @@ import AppContainer from './AppContainer.vue';
 import IconPlacemark from './Icons/IconPlacemark.vue';
 import PopupCity from './Popups/PopupCity.vue';
 
+const currentCity = defineModel('city', {
+  required: true,
+})
+
 const isPopupOpened = ref(false)
+
+function updateCity(newCity) {
+  currentCity.value = newCity
+  localStorage.setItem('currentCity', JSON.stringify({ id: newCity.id, city: newCity.city }))
+}
 </script>
 
 <template>
@@ -13,11 +22,11 @@ const isPopupOpened = ref(false)
       <div class="header__content">
         <button class="header__city" type="button" @click="isPopupOpened = true">
           <IconPlacemark width="11" height="16" />
-          Новосибирск
+          {{ currentCity.city }}
         </button>
       </div>
     </AppContainer>
-    <PopupCity :is-opened="isPopupOpened" @close="isPopupOpened = false" />
+    <PopupCity :is-opened="isPopupOpened" @close="isPopupOpened = false" @city-change="updateCity" />
   </header>
 </template>
 

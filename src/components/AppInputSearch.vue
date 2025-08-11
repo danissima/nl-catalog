@@ -6,30 +6,64 @@ defineProps({
   placeholder: {
     type: String,
     required: true
-  }
+  },
+  items: {
+    type: Array,
+    required: true
+  },
+  isLoading: {
+    type: Boolean,
+    required: true,
+  },
+  minLengthToSearch: {
+    type: Number,
+    required: false,
+    default: 3,
+  },
 })
 
-const inputValue = ref('')
+const inputValue = defineModel('input-value')
+const selectedItem = defineModel('selected-item')
+
+const isInputFocused = ref(false)
+
+const isDropdownVisible = ref(false)
+
+function updateSelectedItem(newItem) {
+  selectedItem.value = newItem.value
+  inputValue.value = newItem.label
+  isDropdownVisible.value = false
+  isInputFocused.value = false
+}
+
+function handleClickOutside() {
+  isDropdownVisible.value = false
+  isInputFocused.value = false
+}
 </script>
 
 <template>
-  <div class="input-search">
-    <div class="input-search__field">
-      <input v-model="inputValue" type="search" :placeholder="placeholder">
+  <div v-click-outside="() => handleClickOutside()" class="input-search">
+    <div class="input-search__field" :class="{ 'input-search__field_focused': isInputFocused }">
+      <input v-model="inputValue" type="search" :placeholder="placeholder" @focus="isDropdownVisible = true">
       <button class="input-search__clear" type="button" @click="inputValue = ''">
         <IconX width="12" height="12" />
       </button>
     </div>
-    <ul class="input-search__dropdown">
-      <li class="input-search__result">
-        <button type="button">Россия, Краснодарский край, Новороссийск</button>
+    <ul v-show="inputValue.length >= minLengthToSearch && isDropdownVisible" class="input-search__dropdown"
+      @mousedown="isInputFocused = true">
+      <li v-if="isLoading" class="input-search__result input-search__result_text">
+        Загрузка...
       </li>
-      <li class="input-search__result">
-        <button type="button">Россия, Краснодарский край, Новороссийск</button>
+      <li v-else-if="!items.length" class="input-search__result input-search__result_text">
+        Нет совпадений
       </li>
-      <li class="input-search__result">
-        <button type="button">Россия, Краснодарский край, Новороссийск</button>
-      </li>
+      <template v-else-if="!isLoading && items.length">
+        <li v-for="item in items" :key="item.value" class="input-search__result"
+          :class="{ 'input-search__result_active': selectedItem && item.value === selectedItem }">
+          <button type="button" @click="updateSelectedItem(item)">{{ item.label }}</button>
+        </li>
+      </template>
     </ul>
   </div>
 </template>
@@ -51,12 +85,13 @@ const inputValue = ref('')
   border: 1px solid #97979780;
   border-radius: 5px;
   padding: 12px 40px 12px 12px;
-  transition: border-color var(--transition);
+  /* transition: border-color var(--transition); */
   background-color: var(--color-white);
   font-size: 18px;
   line-height: 24px;
 }
 
+.input-search__field_focused input,
 .input-search__field input:focus {
   border-color: var(--color-dark);
 }
@@ -88,10 +123,10 @@ const inputValue = ref('')
 }
 
 .input-search__dropdown {
-  display: none;
   position: absolute;
   top: calc(100% - 5px);
   left: 0;
+  z-index: 2;
   width: 100%;
   padding-block: 4px;
   background-color: var(--color-white);
@@ -99,6 +134,8 @@ const inputValue = ref('')
   border-top: none;
   border-bottom-left-radius: 5px;
   border-bottom-right-radius: 5px;
+  max-height: 200px;
+  overflow: auto;
 }
 
 .input-search__dropdown::before {
@@ -113,7 +150,8 @@ const inputValue = ref('')
   background-color: #9797974D;
 }
 
-.input-search__result button {
+.input-search__result button,
+.input-search__result_text {
   display: block;
   width: 100%;
   padding: 4px 12px;
@@ -125,7 +163,8 @@ const inputValue = ref('')
   transition: color var(--transition), padding var(--transition);
 }
 
-.input-search__result button:hover {
+.input-search__result button:hover,
+.input-search__result_active button {
   color: var(--color-dark);
 }
 

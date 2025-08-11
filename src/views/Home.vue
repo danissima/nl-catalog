@@ -3,17 +3,19 @@ import { api } from '@/api';
 import AppContainer from '@/components/AppContainer.vue';
 import CategoryCard from '@/components/CategoryCard.vue';
 import axios from 'axios';
-import { ref } from 'vue';
+import { inject, ref, watch } from 'vue';
 
 const categories = ref(null)
 
-fetchCategories()
+const cityId = inject('cityId')
+
+watch(cityId, fetchCategories, { immediate: true })
 
 function fetchCategories() {
   axios
     .get(api.menutags, {
       params: {
-        city_id: 1,
+        city_id: cityId.value,
       }
     })
     .then(response => {

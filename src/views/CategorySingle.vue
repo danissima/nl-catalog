@@ -6,7 +6,9 @@ import ProductCard from '@/components/ProductCard.vue';
 import SubcategoriesSidebar from '@/components/SubcategoriesSidebar.vue';
 import router from '@/router';
 import axios from 'axios';
-import { computed, ref, watch } from 'vue';
+import { computed, ref, watch, inject } from 'vue';
+
+const cityId = inject('cityId')
 
 const categorySlug = computed(() => router.currentRoute.value.params.categorySlug)
 const subcategorySlug = computed(() => router.currentRoute.value.params.subcategorySlug)
@@ -24,7 +26,7 @@ function fetchCategoryData() {
   axios
     .get(api.menutags, {
       params: {
-        city_id: 1,
+        city_id: cityId.value,
       }
     })
     .then(response => {
@@ -36,7 +38,7 @@ function fetchCategoryProducts() {
   axios
     .get(`${api.menutags}/${categorySlug.value}`, {
       params: {
-        city_id: 1,
+        city_id: cityId.value,
       }
     })
     .then(response => {
