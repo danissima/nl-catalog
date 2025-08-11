@@ -10,3 +10,12 @@ main {
 h1 {
   margin-bottom: 20px;
 }
+
+.link {
+  transition: color var(--transition);
+  color: var(--color-primary);
+}
+
+.link:hover {
+  color: var(--color-primary-darker);
+}

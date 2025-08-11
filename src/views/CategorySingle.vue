@@ -59,6 +59,11 @@ function fetchCategoryProducts() {
 
       products.value = productsResult
     })
+    .catch(error => {
+      if (error.status === 404) {
+        router.replace({ name: 'NotFound' })
+      }
+    })
     .finally(() => isLoading.value.products = false)
 }
 </script>

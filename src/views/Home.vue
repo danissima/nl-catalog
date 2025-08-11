@@ -38,6 +38,7 @@ function fetchCategories() {
         <div v-if="categories?.length" class="home-page__categories">
           <CategoryCard v-for="category in categories" :key="category.id" :data="category" />
         </div>
+        <p v-else>В этом городе пока нет продукции</p>
       </AppLoader>
     </AppContainer>
   </main>
