@@ -1,6 +1,7 @@
 <script setup>
 import { api } from '@/api';
 import AppContainer from '@/components/AppContainer.vue';
+import AppLoader from '@/components/AppLoader.vue';
 import IconArrowLeftCircle from '@/components/Icons/IconArrowLeftCircle.vue';
 import ProductCard from '@/components/ProductCard.vue';
 import SubcategoriesSidebar from '@/components/SubcategoriesSidebar.vue';
@@ -13,6 +14,10 @@ const cityId = inject('cityId')
 const categorySlug = computed(() => router.currentRoute.value.params.categorySlug)
 const subcategorySlug = computed(() => router.currentRoute.value.params.subcategorySlug)
 
+const isLoading = ref({
+  category: false,
+  products: false,
+})
 const category = ref(null)
 const products = ref(null)
 
@@ -23,6 +28,8 @@ watch(subcategorySlug, fetchCategoryProducts, { immediate: true })
 const isSubcategoriesShown = computed(() => category.value?.children?.length >= 2)
 
 function fetchCategoryData() {
+  isLoading.value.category = true
+
   axios
     .get(api.menutags, {
       params: {
@@ -32,9 +39,12 @@ function fetchCategoryData() {
     .then(response => {
       category.value = response?.data?.tags?.find(tag => tag.slug === categorySlug.value)
     })
+    .finally(() => isLoading.value.category = false)
 }
 
 function fetchCategoryProducts() {
+  isLoading.value.products = true
+
   axios
     .get(`${api.menutags}/${categorySlug.value}`, {
       params: {
@@ -49,24 +59,28 @@ function fetchCategoryProducts() {
 
       products.value = productsResult
     })
+    .finally(() => isLoading.value.products = false)
 }
 </script>
 
 <template>
-  <main v-if="category && products?.length" class="category-page">
+  <main class="category-page">
     <AppContainer>
-      <h1 class="category-page__title">
+      <h1 v-if="category" class="category-page__title">
         <RouterLink to="/" class="category-page__back">
           <IconArrowLeftCircle width="30" height="30" />
         </RouterLink>
         <span>{{ category.name }}</span>
       </h1>
-      <div class="category-page__content" :class="{ 'category-page__content_no-sidebar': !isSubcategoriesShown }">
-        <SubcategoriesSidebar v-if="isSubcategoriesShown" :items="category.children" :category-slug="categorySlug" />
-        <div class="category-page__products">
-          <ProductCard v-for="product in products" :key="product.id" :data="product" />
+      <AppLoader :is-loading="isLoading.category || isLoading.products">
+        <div class="category-page__content" :class="{ 'category-page__content_no-sidebar': !isSubcategoriesShown }">
+          <SubcategoriesSidebar v-if="isSubcategoriesShown" :items="category.children" :category-slug="categorySlug" />
+          <div v-if="products?.length" class="category-page__products">
+            <ProductCard v-for="product in products" :key="product.id" :data="product" />
+          </div>
+          <p v-else>В этой категории пока нет продуктов</p>
         </div>
-      </div>
+      </AppLoader>
     </AppContainer>
   </main>
 </template>
