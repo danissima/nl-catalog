@@ -1,6 +1,4 @@
-# .
-
-NL products catalog
+# NL products catalog
 
 ## Customize configuration
 
