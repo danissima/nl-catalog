@@ -1,19 +1,23 @@
 <script setup>
+import { ref } from 'vue';
 import AppContainer from './AppContainer.vue';
 import IconPlacemark from './Icons/IconPlacemark.vue';
+import PopupCity from './Popups/PopupCity.vue';
 
+const isPopupOpened = ref(false)
 </script>
 
 <template>
   <header class="header">
     <AppContainer>
       <div class="header__content">
-        <button class="header__city" type="button">
+        <button class="header__city" type="button" @click="isPopupOpened = true">
           <IconPlacemark width="11" height="16" />
           Новосибирск
         </button>
       </div>
     </AppContainer>
+    <PopupCity :is-opened="isPopupOpened" @close="isPopupOpened = false" />
   </header>
 </template>
 
