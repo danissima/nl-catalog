@@ -1,5 +1,6 @@
 <script setup>
 import AppButton from '../AppButton.vue';
+import AppInputSearch from '../AppInputSearch.vue';
 import AppPopup from '../AppPopup.vue';
 
 const props = defineProps({
@@ -14,14 +15,44 @@ const emit = defineEmits(['close'])
 
 <template>
   <AppPopup :is-opened="isOpened" @close="emit('close')">
-    <div class="popup-city">
+    <form class="popup-city">
       <div class="popup-city__title">Выбор населённого пункта:</div>
       <div class="popup-city__content">
-        <AppButton disabled>Подтвердить</AppButton>
+        <AppInputSearch class="popup-city__search" placeholder="Например, Санкт-петербург" />
+        <AppButton class="popup-city__confirm" disabled type="submit">Подтвердить</AppButton>
       </div>
-    </div>
+    </form>
   </AppPopup>
 </template>
 
 <style>
+.popup-city__title {
+  margin-bottom: 12px;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.popup-city__content {
+  display: flex;
+  gap: 18px;
+}
+
+.popup-city__search {
+  width: 540px;
+  max-width: 100%;
+}
+
+.popup-city__confirm {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.75px;
+}
+
+@media (max-width: 540px) {
+  .popup-city__content {
+    flex-direction: column;
+  }
+}
 </style>

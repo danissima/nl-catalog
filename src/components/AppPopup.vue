@@ -77,6 +77,7 @@ function handleEscapePress(event) {
 
 .popup__body {
   position: relative;
+  max-width: calc(100% - 40px);
   box-shadow: 0px 2px 10px 0px #97979733;
   border-radius: 5px;
   padding: 28px 18px 32px;
