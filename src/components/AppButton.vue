@@ -26,6 +26,7 @@ const classes = computed(() => {
 <style>
 .button {
   position: relative;
+  box-shadow: 0 5px 18px 0 var(--color-primary-darker);
   border-radius: 48px;
   padding: 8px 24px;
   background-image: linear-gradient(270deg, var(--color-primary) 0%, var(--color-primary-darker) 100%);
